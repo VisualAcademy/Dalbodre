@@ -1,0 +1,315 @@
+<!doctype html>
+<html class="no-js" lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="archive.css">
+        
+    <title>달보드레 과자점 | 옛 홈페이지</title>
+    <link href="Content/themes/ui-lightness/jquery-ui-1.8.9.css" rel="stylesheet" type="text/css" />      
+    <link href="Content/TileStyles.css" rel="stylesheet" type="text/css" />
+    <link href="Content/Site.css" rel="stylesheet" type="text/css" />
+    
+    <script src="Scripts/Libs/jquery-1.7.1.min.js" type="text/javascript"></script>
+    <script src="Scripts/Libs/modernizr-2.5.2.min.js" type="text/javascript"></script>
+    <script src="Scripts/Libs/jquery-ui-1.8.12.min.js" type="text/javascript"></script>
+    <script src="Scripts/Libs/jQuery.tmpl.min.js" type="text/javascript"></script>
+    <script src="Scripts/Libs/jquery.easing.1.3.js" type="text/javascript"></script> 
+
+    <script src="Scripts/scene.startup.js" type="text/javascript"></script>
+    <script src="Scripts/scene.statemanager.js" type="text/javascript"></script>
+    <script src="Scripts/scene.layoutservice.js" type="text/javascript"></script>
+    <script src="Scripts/scene.tile.formatter.js" type="text/javascript"></script>
+    <script src="Scripts/scene.tile.binder.js" type="text/javascript"></script>
+    <script src="Scripts/scene.tile.renderer.js" type="text/javascript"></script>     
+</head>
+<body>
+    <div class="archive-banner" role="note">달보드레 옛 홈페이지 · 약 15년 전의 기록 · 주소, 가격, 연락처 등은 당시 정보입니다.</div>
+    <div id="main">
+        <div id="container">       
+    <div id="header">
+       <div id="aaglogo">
+            <a href="index.html" title="옛 홈페이지 처음으로"><img src="Content/Images/DalbodreLogo.JPG" style="border:0px;" alt="옛 달보드레 과자점 간판" /></a>
+        </div>
+        <div id="aagTopRight">
+            <div id="buttons">
+                <img id="gridButton" disabled class="unselected" src="Content/Images/grid.png" />
+                <img id="cloudButton" class="enabled"  src="Content/Images/cloud.png"  />
+            </div>
+        </div>
+    </div>        
+    <div id="left" class="scroller"></div>
+    <div id="right" class="scroller"></div>
+    <div id="content"></div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        startup.init();
+    });
+</script>
+
+<script id="NoticeTemplate_Small" type="text/x-jquery-tmpl">
+     <div class="content">
+        <header>
+            <span>공지사항</span>
+        </header>
+        <section>
+            <span class="Currency Positive" style="font-size: 9pt">최근 공지사항을 보시려면 큰 영역으로 드래그하세요.</span>
+        </section>
+    </div>
+</script>
+
+<script id="NoticeTemplate_Medium" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+           <span>공지사항</span>
+        </header>
+        <section>
+            <p>달보드레 제과점 홈페이지를 찾아주셔서 감사합니다.</p>
+            <span class="Currency Positive" style="font-size: 9pt; text-decoration:underline;">광주광역시 광산구 수완동 1083 월드프라자 105호</span>
+        </section>
+    </div>
+    <div class="stickyfooter" style="background-color: #fbcccc;">       
+        <div class="Left Bold"></div>
+        <div class="Right">
+            <span class="Currency">달보드레</span>
+        </div>
+        <div class="Clear" />           
+    </div> 
+</script>
+
+<script id="NoticeTemplate_Large" type="text/x-jquery-tmpl">
+     <div class="content">
+        <header>
+            <span>공지사항</span>
+        </header>
+        <section style="padding-top:5px;">
+            <div style="margin-top:0px;text-align:center;">
+                <p>달보드레 제과점 홈페이지를 찾아주셔서 감사합니다.</p>
+                <p>
+                    <img src="Content/Images/Dalbodre_01.jpg" />        
+                </p>
+            </div>
+        </section>
+    </div>
+    <div class="stickyfooter" style="background-color: #fbcccc; ">       
+        <div class="Left Bold">달보드레</div>
+        <div class="Right">
+            <span class="Currency"><a href="index.html">http://www.dalbodre.com</a></span>
+        </div>
+        <div class="Clear" />           
+    </div> 
+</script>
+<script id="PhotoTemplate_Small" type="text/x-jquery-tmpl">
+    <div style="text-align:center;">        
+        <img src="Content/Images/Bread1.JPG" />        
+    </div>
+</script>
+
+<script id="PhotoTemplate_Medium" type="text/x-jquery-tmpl">
+    <div style="text-align:center;margin-top:5px;">
+        <img src="Content/Images/Bread2.JPG" />        
+    </div>
+</script>
+
+<script id="PhotoTemplate_Large" type="text/x-jquery-tmpl">
+    <section>
+        <div style="text-align:center;">
+            <img src="Content/Images/Bread3.JPG" />        
+            <br />
+            <p>
+                달보드레 제과점의 마스코트인 <b>달보드리</b>입니다...
+            </p>
+        </div>
+    </section>       
+</script>
+<script id="ContactTemplate_Small" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <div class="Left">연락처</div>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">    
+                <div id="txtDisplay">    
+                    전화번호: 062-959-0406
+                </div>
+            </div>
+        </section>
+    </div>
+</script>
+
+<script id="ContactTemplate_Medium" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <div class="Left">연락처</div>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">    
+                <div>    
+                    전화번호: 062-959-0406
+                </div>
+            </div>
+            <div>        
+                주소: 광주광역시 광산구 수완동 1083 월드프라자 105호
+            </div>
+            <br />
+        </section>
+    </div>
+</script>
+
+<script id="ContactTemplate_Large" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <div class="Left">연락처</div>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">    
+                <div>    
+                    전화번호: 062-959-0406
+                </div>
+            </div>
+            <div>        
+                주소: 광주광역시 광산구 수완동 1083 월드프라자 105호
+            </div>
+            <br />
+        </section>
+    </div>
+</script>
+<script id="MapTemplate_Small" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <span>찾아오시는 길</span>
+        </header>
+        <section>
+            <span class="Currency Positive" style="font-size: 9pt">광주광역시 광산구 수완동 1083 월드프라자 105호</span>
+        </section>
+    </div>
+</script>
+
+<script id="MapTemplate_Medium" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <div>찾아오시는 길</div>
+        </header>
+        <section>
+            <div>        
+                주소: 광주광역시 광산구 수완동 1083 월드프라자 105호
+            </div>
+            <br />
+            <div>        
+                전화번호: 062-959-0406
+            </div>
+        </section>
+    </div>
+    <div class="stickyfooter" style="background-color: #fbcccc;">       
+        <div>
+            <span class="Currency Positive" style="font-size: 9pt">지도로 보시려면 큰 영역으로 드래그하세요.</span>
+        </div>
+        <div class="Clear" />           
+    </div> 
+</script>
+
+<script id="MapTemplate_Large" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <div>찾아오시는 길</div>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">        
+                <img src="Content/Images/AddressMap.png" />        
+            </div>
+        </section>
+    </div>
+</script>
+<script id="ProductTemplate_Small" type="text/x-jquery-tmpl">
+        <div style="text-align:center;margin-top:5px;">
+            <img src="Content/Images/Dalbodre_02.JPG" />        
+        </div>
+</script>
+
+<script id="ProductTemplate_Medium" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <span>맛있는 케익!</span>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">        
+                <img src="Content/Images/Dalbodre_01.jpg?version=1234" />        
+            </div>
+        </section>
+    </div>
+</script>
+
+<script id="ProductTemplate_Large" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <span>제품소개</span>
+        </header>
+        <section>
+            <div class="MarketQuoteDetails">        
+                <img src="Content/Images/Pat.JPG" />        
+            </div>
+        </section>
+    </div>
+</script>
+<script id="VideoTemplate_Small" type="text/x-jquery-tmpl">
+   <div class="content">
+        <header>
+            <span>비디오 영상</span>
+        </header>
+        <section>
+            비디오 영상을 보시려면 큰 영역으로 드래그하세요.
+        </section>
+        <footer>
+            &nbsp;
+        </footer>
+    </div>
+</script>
+
+<script id="VideoTemplate_Medium" type="text/x-jquery-tmpl">
+    <div class="content">
+        <header>
+            <span>비디오 영상</span>
+        </header>
+        <section>
+            <div class="VideoPlayerDiv" style="margin: 0px auto;">
+                <div class="video-js-box">
+                    <video id="VideoPlayer" class="video-js" controls="controls" preload="metadata">
+                        <source type="video/mp4" src="Videos/video.mp4" />
+                    </video> 
+                </div>
+            </div>
+        </section>
+        <footer>
+            &nbsp;
+        </footer>
+    </div>
+</script>
+
+<script id="VideoTemplate_Large" type="text/x-jquery-tmpl">
+     <div class="content">
+        <header>
+            <span>비디오 영상</span>
+        </header>
+        <section>
+            <div id="VideoPlayerDiv" style="margin: 0px auto;" >
+                <div id="VideoPlayerContainer" class="video-js-box">
+                     <video id="VideoPlayer" class="video-js" controls="controls" preload="metadata">
+                        <source type="video/mp4" src="Videos/video.mp4" />
+                    </video> 
+                </div>
+            </div>
+        </section>
+        <footer>
+            &nbsp;
+        </footer>
+    </div>
+</script>
+
+    </div>
+</body>
+</html>

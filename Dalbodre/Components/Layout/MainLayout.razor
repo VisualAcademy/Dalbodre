@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+<div class="site-shell">
+    <a class="skip-link" href="#main-content">본문 바로가기</a>
+    <header class="site-header">
+        <NavMenu />
+    </header>
+    <main id="main-content" class="site-main">
+        @Body
+    </main>
+    <Footer />
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    연결에 문제가 발생했습니다. <a href="" class="reload">새로 고침</a>
+</div>

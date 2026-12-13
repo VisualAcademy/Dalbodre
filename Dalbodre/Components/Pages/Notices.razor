@@ -1,0 +1,46 @@
+@page "/notices"
+
+<SeoHead Title="공지사항 | 달보드레 과자점"
+         Description="광주 달보드레 과자점의 홈페이지 소식과 제품 및 이용 안내를 확인해 주세요."
+         Path="/notices" />
+
+<section class="container page-section">
+    <header class="page-heading">
+        <p class="eyebrow">Notices</p>
+        <h1>공지사항</h1>
+    </header>
+    <div class="notice-panel table-responsive">
+        <table class="table notice-table align-middle mb-0">
+            <thead><tr><th scope="col" class="notice-number">번호</th><th scope="col">제목</th></tr></thead>
+            <tbody>
+                @for (var i = 0; i < notices.Length; i++)
+                {
+                    var index = i;
+                    <tr>
+                        <td class="notice-number">@(notices.Length - i)</td>
+                        <td>
+                            <button type="button" class="notice-button" @onclick="() => Toggle(index)" aria-expanded="@(selectedIndex == index ? "true" : "false")">
+                                @notices[index].Title <span aria-hidden="true">@(selectedIndex == index ? "−" : "+")</span>
+                            </button>
+                        </td>
+                    </tr>
+                    @if (selectedIndex == index)
+                    {
+                        <tr class="notice-detail"><td colspan="2">@notices[index].Body</td></tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@code {
+    private readonly (string Title, string Body)[] notices =
+    [
+        ("홈페이지 안내", "달보드레 과자점 홈페이지를 다시 엽니다. 찾아주셔서 감사합니다."),
+        ("제품 및 이용 안내", "제품 종류, 가격 및 주문 문의는 매장으로 전화해 주세요. 홈페이지에서는 주문과 결제를 받지 않습니다.")
+    ];
+
+    private int? selectedIndex;
+    private void Toggle(int index) => selectedIndex = selectedIndex == index ? null : index;
+}

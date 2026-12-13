@@ -1,0 +1,4 @@
+/* Only this standalone archived document uses these adjustments. */
+html, body { min-width: 970px; min-height: 740px; }
+.archive-banner { position: relative; z-index: 20000; min-height: 34px; box-sizing: border-box; padding: 8px 12px; text-align: center; color: #fff; background: #382b24; font-size: 13px; }
+#main { height: calc(100% - 34px); min-height: 700px; }

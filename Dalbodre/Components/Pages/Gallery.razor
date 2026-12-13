@@ -1,0 +1,37 @@
+@page "/gallery"
+
+<SeoHead Title="사진 갤러리 | 달보드레 과자점"
+         Description="광주 달보드레 과자점의 예전 케이크와 디저트 진열대, 마스코트 달보드리 등 보관 사진을 만나 보세요."
+         Path="/gallery" />
+
+<section class="container page-section">
+    <header class="page-heading">
+        <p class="eyebrow">Photo Gallery</p>
+        <h1>사진 갤러리</h1>
+        <p>예전 달보드레 과자점의 사진입니다.</p>
+    </header>
+    <div class="row g-3 g-lg-4">
+        @foreach (var photo in photos)
+        {
+            <div class="col-12 col-sm-6 col-lg-4">
+                <figure class="gallery-card archive-gallery h-100 mb-0">
+                    <a href="@photo.ImageUrl" target="_blank" rel="noopener" aria-label="@($"{photo.Title} 사진 크게 보기 (새 탭)")">
+                        <img src="@photo.ImageUrl" alt="@photo.Title" loading="lazy" />
+                    </a>
+                    <figcaption>@photo.Title <small class="d-block image-note">달보드레 과자점 · 보관 사진</small></figcaption>
+                </figure>
+            </div>
+        }
+    </div>
+</section>
+
+@code {
+    private readonly (string Title, string ImageUrl)[] photos =
+    [
+        ("케이크 진열대", "images/archive/cake-display.jpg"),
+        ("디저트 진열대", "images/archive/dessert-display.jpg"),
+        ("마스코트 달보드리", "images/archive/dalbodri-mascot.jpg"),
+        ("햄버거 모양의 전시 소품", "images/archive/burger-shaped-display.jpg"),
+        ("꽃 장식과 소품", "images/archive/flower-decoration.jpg")
+    ];
+}

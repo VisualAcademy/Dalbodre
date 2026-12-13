@@ -1,0 +1,79 @@
+@page "/products"
+
+<SeoHead Title="제품 소개 | 달보드레 과자점"
+         Description="달보드레 과자점의 빵, 케이크, 디저트 소개입니다. 판매 품목과 가격은 매장으로 문의해 주세요."
+         Path="/products" />
+
+<section class="container page-section">
+    <header class="page-heading">
+        <p class="eyebrow">Our Products</p>
+        <h1>제품 소개</h1>
+        <p>빵, 케이크, 디저트. 사진은 연출 이미지이며 실제 제품과 다를 수 있습니다.</p>
+    </header>
+
+    <p class="image-note">판매 품목과 가격은 매장에 문의해 주세요.</p>
+    <div class="filter-panel">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-8">
+                <label for="search" class="form-label">제품 검색</label>
+                <input id="search" type="search" class="form-control" placeholder="제품 이름을 입력하세요" @bind="keyword" @bind:event="oninput" />
+            </div>
+            <div class="col-md-4">
+                <label for="category" class="form-label">카테고리</label>
+                <select id="category" class="form-select" @bind="category">
+                    <option value="All">전체</option>
+                    @foreach (var product in ProductData.Items)
+                    {
+                        <option value="@product.Name">@product.KoreanName</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-bar">
+        <p class="mb-0" role="status">@FilteredProducts.Count()개 제품</p>
+        <button class="btn btn-outline-primary btn-sm" @onclick="Reset">초기화</button>
+    </div>
+
+    @if (FilteredProducts.Any())
+    {
+        <div class="row g-3 g-lg-4">
+            @foreach (var product in FilteredProducts)
+            {
+                <div class="col-12 col-sm-6 col-lg-4" @key="product.Name">
+                    <ProductCard Item="product" ShowDescription="true" />
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</div>
+    }
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "category")]
+    public string? InitialCategory { get; set; }
+
+    private string keyword = "";
+    private string category = "All";
+
+    protected override void OnParametersSet()
+    {
+        category = ProductData.Items.Any(p => p.Name == InitialCategory)
+            ? InitialCategory! : "All";
+    }
+
+    private IEnumerable<Product> FilteredProducts => ProductData.Items.Where(product =>
+        (category == "All" || product.Name == category) &&
+        (product.Name.Contains(keyword.Trim(), StringComparison.OrdinalIgnoreCase) ||
+         product.KoreanName.Contains(keyword.Trim(), StringComparison.OrdinalIgnoreCase)));
+
+    private void Reset()
+    {
+        keyword = "";
+        category = "All";
+    }
+}

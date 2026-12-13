@@ -1,0 +1,50 @@
+@inject NavigationManager Navigation
+@implements IDisposable
+
+<nav class="container site-nav" aria-label="주 메뉴">
+    <a class="brand" href="" aria-label="Dalbodre 홈">
+        <img class="brand-logo" src="images/dalbodre-logo.png" width="1933" height="497" alt="Dalbodre" />
+    </a>
+
+    <button type="button" class="menu-toggle" @onclick="ToggleMenu"
+            aria-label="메뉴 열기 또는 닫기" aria-controls="site-menu"
+            aria-expanded="@(menuOpen ? "true" : "false")">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div id="site-menu" class="@(menuOpen ? "site-menu is-open" : "site-menu")">
+        <NavLink href="" Match="NavLinkMatch.All" @onclick="CloseMenu">Home</NavLink>
+        <NavLink href="about" @onclick="CloseMenu">About</NavLink>
+        <NavLink href="products" @onclick="CloseMenu">Products</NavLink>
+        <NavLink href="gallery" @onclick="CloseMenu">Gallery</NavLink>
+        <NavLink href="history" @onclick="CloseMenu">History</NavLink>
+        <NavLink href="notices" @onclick="CloseMenu">Notices</NavLink>
+        <NavLink href="contact" @onclick="CloseMenu">Contact</NavLink>
+    </div>
+</nav>
+
+@code {
+    private bool menuOpen;
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += OnLocationChanged;
+    }
+
+    private void ToggleMenu() => menuOpen = !menuOpen;
+    private void CloseMenu() => menuOpen = false;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args)
+    {
+        if (menuOpen)
+        {
+            menuOpen = false;
+            _ = InvokeAsync(StateHasChanged);
+        }
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
+}

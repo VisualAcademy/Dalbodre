@@ -1,0 +1,190 @@
+/* Dalbodre: 공통 색상과 기본 스타일 */
+:root {
+    --cream: #fcf9f4;
+    --sand: #f1e5d4;
+    --brown: #60442e;
+    --accent: #916342;
+    --muted: #795b43;
+    --line: #e3d9cd;
+    --bs-body-color: var(--brown);
+    --bs-body-bg: var(--cream);
+    --bs-body-font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
+}
+html, body { min-height: 100%; }
+html { overflow-y: scroll; }
+body { margin: 0; line-height: 1.65; }
+a { color: var(--accent); }
+a:hover { color: var(--brown); }
+img { max-width: 100%; }
+h1, h2, h3, h4 { line-height: 1.35; }
+:focus-visible { outline: 3px solid #a47850; outline-offset: 4px; }
+/* 페이지 이동 시 제목에 자동 포커스가 설정되어도 테두리는 표시하지 않습니다. */
+.site-main h1:focus { outline: none; }
+.site-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.site-main { flex: 1; }
+.skip-link { position: absolute; top: -5rem; left: 1rem; background: white; padding: .6rem 1rem; z-index: 10; }
+.skip-link:focus { top: .5rem; }
+
+/* 상단 메뉴 */
+.site-header { background: var(--cream); border-bottom: 1px solid var(--line); }
+.site-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; min-height: 80px; gap: 1rem; padding-top: .85rem; padding-bottom: .85rem; }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.brand-logo { display: block; width: 190px; height: auto; }
+.site-menu { display: flex; gap: 1.35rem; align-items: center; }
+.site-menu a { color: var(--brown); font-size: 1.04rem; text-decoration: none; padding: .45rem 0; border-bottom: 2px solid transparent; }
+.site-menu a:hover, .site-menu a.active { border-bottom-color: var(--accent); }
+.menu-toggle { display: none; background: transparent; border: 1px solid var(--line); border-radius: .5rem; padding: .55rem .65rem; }
+.menu-toggle span { display: block; width: 22px; height: 2px; margin: 4px 0; background: var(--brown); }
+
+/* 버튼 */
+.btn-primary { --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--brown); --bs-btn-hover-border-color: var(--brown); --bs-btn-active-bg: var(--brown); --bs-btn-active-border-color: var(--brown); --bs-btn-focus-shadow-rgb: 145,99,66; color: white; border-radius: .7rem; padding: .66rem 1rem; }
+.btn-outline-primary { --bs-btn-color: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent); --bs-btn-active-bg: var(--brown); --bs-btn-active-border-color: var(--brown); --bs-btn-focus-shadow-rgb: 145,99,66; }
+.text-link { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.text-link:hover { text-decoration: underline; }
+
+/* 홈페이지 */
+.hero { background: var(--sand); padding: 1.65rem 0; }
+.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .045em; font-size: 1rem; margin-bottom: 1rem; }
+.hero h1 { font-size: clamp(1.85rem, 3.25vw, 3rem); font-weight: 750; letter-spacing: -.04em; margin-bottom: 1rem; word-break: keep-all; }
+.hero-description { color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); margin-bottom: 1.3rem; word-break: keep-all; }
+.hero-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 1.25rem; }
+.home-products { padding-top: 2rem; padding-bottom: 3rem; }
+.section-heading { font-weight: 700; font-size: 1.85rem; margin-bottom: 1.5rem; }
+.product-link { display: block; height: 100%; text-decoration: none; color: inherit; }
+.product-card { overflow: hidden; border-radius: .8rem; border: 1px solid var(--line); background: var(--cream); transition: border-color .15s, box-shadow .15s; }
+.product-link:hover .product-card { border-color: var(--accent); box-shadow: 0 5px 20px #60442e16; }
+.product-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.product-card .card-body { padding: 1.25rem; }
+.product-name { font-size: 1.45rem; font-weight: 500; margin-bottom: .25rem; }
+.product-subtitle, .product-description { color: var(--muted); }
+.product-subtitle { font-size: 1.05rem; }
+.home-info { margin-top: .45rem; }
+.info-panel { padding: 1.5rem; background: var(--sand); border-radius: .85rem; }
+.info-panel hr { border-color: var(--brown); opacity: .18; }
+
+/* 공통 하위 페이지 */
+.page-section { padding-top: 3rem; padding-bottom: 4rem; }
+.page-heading { margin-bottom: 2rem; }
+.page-heading .eyebrow { margin-bottom: .35rem; }
+.page-heading h1 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -.04em; margin-bottom: .65rem; }
+.page-heading p:last-child { color: var(--muted); margin-bottom: 0; }
+.story-image { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem; }
+.filter-panel { padding: 1.25rem; background: var(--sand); border-radius: .85rem; }
+.form-label { font-weight: 600; }
+.form-control, .form-select { background-color: #fffdfa; border-color: #cdbca9; color: var(--brown); min-height: 46px; }
+.form-control:focus, .form-select:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem #91634222; background-color: #fffdfa; }
+.results-bar { display: flex; align-items: center; justify-content: space-between; margin: 1.25rem 0; }
+.empty-state { padding: 3rem 1rem; text-align: center; border: 1px dashed var(--line); border-radius: .75rem; }
+.gallery-card { overflow: hidden; border: 1px solid var(--line); border-radius: .85rem; }
+.gallery-card img { width: 100%; display: block; aspect-ratio: 3 / 2; object-fit: cover; }
+.gallery-card figcaption { padding: 1rem 1.25rem; font-size: 1.1rem; }
+.notice-panel { border: 1px solid var(--line); border-radius: .8rem; }
+.notice-table { --bs-table-bg: var(--cream); --bs-table-color: var(--brown); --bs-table-border-color: var(--line); }
+.notice-table thead th { background: var(--sand); padding: 1rem; }
+.notice-table td { padding: .85rem 1rem; }
+.notice-table tr:last-child td { border-bottom: 0; }
+.notice-number { width: 90px; text-align: center; }
+.notice-button, .faq-button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; background: transparent; color: var(--brown); border: 0; text-align: left; padding: .25rem 0; }
+.notice-button:hover, .faq-button:hover { color: var(--accent); }
+.notice-detail td { background: #f8f0e5; padding: 1.25rem 1.5rem; }
+.contact-list dt { font-weight: 600; }
+.contact-list dd { margin-bottom: 1rem; overflow-wrap: anywhere; }
+.contact-list dd:last-child { margin-bottom: 0; }
+.location-panel { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.faq-section { margin-top: 2.5rem; }
+.faq-item { border: 1px solid var(--line); border-radius: .8rem; overflow: hidden; }
+.faq-button { padding: 1rem 1.25rem; font-weight: 600; }
+.faq-answer { padding: 1rem 1.25rem; background: var(--sand); }
+
+/* 푸터 */
+.site-footer { background: var(--brown); color: #f6e9d9; padding: 2rem 0 1.2rem; }
+.footer-top, .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-brand { display: inline-flex; background: var(--cream); border-radius: .5rem; padding: .45rem .65rem; margin-bottom: .65rem; text-decoration: none; }
+.footer-logo { display: block; width: 150px; height: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+.footer-links a { color: #f6e9d9; text-decoration: none; }
+.footer-links a:hover { color: white; text-decoration: underline; }
+.footer-bottom { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #ffffff29; font-size: .9rem; }
+#blazor-error-ui { display: none; position: fixed; bottom: 0; left: 0; width: 100%; background: #fff3cd; padding: 1rem; z-index: 1000; }
+
+/* 태블릿 및 모바일 메뉴 */
+@media (max-width: 991.98px) {
+    .site-nav { min-height: 68px; }
+    .brand-logo { width: 160px; }
+    .menu-toggle { display: block; }
+    .site-menu { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: .15rem; }
+    .site-menu.is-open { display: flex; }
+    .site-menu a { padding: .65rem .25rem; }
+}
+/* 모바일 본문 */
+@media (max-width: 767.98px) {
+    .hero { padding: 2rem 0 1.5rem; }
+    .hero-image { aspect-ratio: 3 / 2; border-radius: .9rem; }
+    .home-products { padding-top: 1.75rem; padding-bottom: 2rem; }
+    .page-section { padding-top: 2rem; padding-bottom: 3rem; }
+    .footer-top, .footer-bottom { align-items: flex-start; flex-direction: column; }
+    .notice-number { width: 62px; }
+}
+@media (prefers-reduced-motion: reduce) { .product-card { transition: none; } }
+
+/* 달보드레 브랜드 이야기와 보관 사진 */
+.image-note { color: var(--muted); font-size: .8rem; line-height: 1.5; margin-top: .45rem; }
+.archive-figure { overflow: hidden; border: 1px solid var(--line); background: var(--sand); border-radius: 1rem; }
+.archive-figure img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; }
+.archive-figure figcaption { padding: .7rem 1rem; font-size: .85rem; color: var(--muted); }
+.home-story { margin-top: 2rem; margin-bottom: 2rem; }
+.brand-story { margin: 3rem 0; background: var(--sand); padding: clamp(1.5rem, 4vw, 3rem); border-radius: 1rem; }
+.story-logo { max-width: 340px; width: 100%; height: auto; }
+.brand-domain { color: var(--accent); letter-spacing: .06em; }
+.meaning-card { border: 1px solid var(--line); border-radius: .85rem; padding: 1.5rem; background: #fffdfa; text-align: center; }
+.meaning-card p { margin-bottom: 0; color: var(--muted); word-break: keep-all; }
+.meaning-symbol { display: flex; align-items: center; justify-content: center; height: 2.5rem; color: #a66a28; font-size: 2rem; line-height: 1.2; margin-bottom: .85rem; }
+.meaning-symbol svg { display: block; width: 2.5rem; height: 2.5rem; }
+.brand-quote { font-family: Georgia, serif; font-style: italic; font-size: clamp(1.2rem, 3vw, 1.7rem); color: var(--accent); padding: 1.8rem 0 0; }
+.archive-story { margin-top: 3rem; }
+.archive-gallery a { display: block; padding: .5rem; background: #f5efe5; }
+.archive-gallery a:focus-visible { outline-offset: -4px; }
+.archive-gallery img { object-fit: contain; background: #f5efe5; }
+.footer-tagline { color: #f6e9d9; font-size: .9rem; }
+.footer-domain { color: #f6e9d9; font-size: .85rem; }
+.footer-domain:hover { color: white; }
+
+/* Historical website: isolated document, original desktop canvas. */
+.history-note { padding: 1rem 1.2rem; border: 1px solid #ddcdb9; border-radius: .75rem; background: #faf5ec; color: #5e4434; }
+.history-note strong { display: block; margin-bottom: .3rem; }
+.history-note a { color: inherit; text-decoration: underline; }
+.history-viewport { max-width: 100%; overflow-x: auto; border: 1px solid #ddcdb9; border-radius: .75rem; background: #292828; }
+.history-frame { display: block; width: 100%; min-width: 970px; height: 760px; border: 0; }
+
+
+/* 찾아오시는 길 — TraceMap의 Leaflet 지도 패턴 */
+.contact-phone { font-size: 1.15rem; font-weight: 650; }
+.store-map-panel { border: 1px solid var(--line); border-radius: .85rem; overflow: hidden; background: #fffdfa; }
+.store-map-heading { padding: 1.1rem 1.25rem; }
+.store-map-heading p { color: var(--muted); font-size: .95rem; }
+.store-map-host { position: relative; height: clamp(320px, 42vw, 420px); background: var(--sand); isolation: isolate; }
+.store-map-host:empty::before { content: "지도를 불러오는 중입니다."; display: grid; height: 100%; place-items: center; color: var(--muted); }
+.store-map-host.store-map-unavailable:empty::before { content: "지도를 표시할 수 없습니다."; }
+.store-map-canvas { width: 100%; height: 100%; z-index: 0; }
+.store-map-canvas .leaflet-popup-content { color: var(--brown); font-size: .9rem; line-height: 1.6; }
+.store-map-canvas .leaflet-popup-content strong { font-size: 1rem; }
+.store-map-status { position: absolute; inset: auto .75rem .75rem; padding: .65rem; background: #fffdfa; color: var(--brown); border-radius: .5rem; font-size: .85rem; z-index: 1; }
+.store-map-fallback { margin: 0; padding: .75rem 1.25rem; color: var(--muted); font-size: .9rem; }
+.store-map-actions { display: flex; flex-wrap: wrap; gap: .65rem; padding: 1rem 1.25rem; }
+.store-map-marker-wrap { background: transparent; border: 0; }
+.store-map-marker { display: block; width: 30px; height: 30px; margin: 2px 3px; background: #916342; border: 2px solid #fffdfa; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 5px #60442e55; }
+.store-map-marker::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fffdfa; top: 8px; left: 8px; }
+.footer-address { font-size: .9rem; font-style: normal; }
+.footer-address a { color: #f6e9d9; text-decoration: none; }
+.footer-address a:hover { color: white; text-decoration: underline; }
+
+/* 작은 화면에서 긴 링크와 지도 버튼이 자연스럽게 줄바꿈되도록 합니다. */
+@media (max-width: 575.98px) {
+    .text-link { white-space: normal; overflow-wrap: anywhere; }
+    .home-info .info-panel .d-flex { flex-wrap: wrap; }
+    .store-map-actions .btn { flex: 1 1 auto; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    .store-map-host { height: 320px; }
+    .footer-links { gap: .7rem 1rem; }
+    .meaning-card { padding: 1.25rem; }
+    .history-frame { height: 640px; }
+}

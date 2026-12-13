@@ -396,3 +396,16 @@ FodyWeavers.xsd
 
 # JetBrains Rider
 *.sln.iml
+
+# Local publishing credentials and settings
+.vscode/
+**/Properties/PublishProfiles/
+.env
+.env.*
+!.env.example
+*.snk
+
+# OS-generated files
+[Dd]esktop.ini
+Thumbs.db
+.DS_Store

@@ -1,0 +1,34 @@
+<PageTitle>@Title</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="@Description" />
+    @if (NoIndex)
+    {
+        <meta name="robots" content="noindex, nofollow" />
+    }
+    else
+    {
+        <link rel="canonical" href="@CanonicalUrl" />
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="ko_KR" />
+        <meta property="og:site_name" content="달보드레닷컴" />
+        <meta property="og:title" content="@Title" />
+        <meta property="og:description" content="@Description" />
+        <meta property="og:url" content="@CanonicalUrl" />
+        <meta property="og:image" content="@ImageUrl" />
+        <meta property="og:image:width" content="1933" />
+        <meta property="og:image:height" content="497" />
+        <meta property="og:image:alt" content="달보드레 로고" />
+    }
+</HeadContent>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter] public string Path { get; set; } = "/";
+    [Parameter] public bool NoIndex { get; set; }
+
+    private const string SiteUrl = "https://www.dalbodre.com";
+    private string CanonicalUrl => SiteUrl + Path;
+    private const string ImageUrl = SiteUrl + "/images/dalbodre-logo.png";
+}

@@ -1,0 +1,53 @@
+@page "/contact"
+
+<SeoHead Title="찾아오시는 길 | 달보드레 과자점"
+         Description="광주 광산구 임방울대로 154-21 (운남동), 달보드레 과자점. 전화 062-959-0406. 매장 위치와 방문 안내입니다."
+         Path="/contact" />
+
+<section class="container page-section">
+    <header class="page-heading">
+        <p class="eyebrow">Contact &amp; Location</p>
+        <h1>찾아오시는 길</h1>
+    </header>
+    <div class="row g-4 align-items-stretch">
+        <div class="col-lg-4">
+            <section class="info-panel h-100">
+                <h2 class="h4 mb-3">연락처</h2>
+                <dl class="contact-list">
+                    <dt>홈페이지</dt><dd><a href="https://www.dalbodre.com">www.dalbodre.com</a></dd>
+                    <dt>주소</dt><dd>@StoreInfo.Address</dd>
+                    <dt>전화번호</dt><dd><a class="contact-phone" href="@StoreInfo.PhoneHref">@StoreInfo.Phone</a></dd>
+                    <dt>영업시간</dt><dd>방문 전 전화로 문의해 주세요.</dd>
+                </dl>
+                <a class="btn btn-primary mt-3" href="@StoreInfo.PhoneHref">매장에 전화하기</a>
+            </section>
+        </div>
+        <div class="col-lg-8">
+            <section class="store-map-panel h-100" aria-labelledby="store-map-heading">
+                <div class="store-map-heading">
+                    <h2 id="store-map-heading" class="h4 mb-1">매장 위치</h2>
+                    <p class="mb-0">@StoreInfo.Address</p>
+                </div>
+                <StoreMap />
+                <div class="store-map-actions">
+                    <a class="btn btn-outline-primary" href="@StoreInfo.NaverMapUrl" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a>
+                    <a class="btn btn-outline-primary" href="@StoreInfo.KakaoMapUrl" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a>
+                </div>
+            </section>
+        </div>
+    </div>
+    <section class="faq-section">
+        <h2 class="h3 mb-3">자주 묻는 질문</h2>
+        <div class="faq-item">
+            <button type="button" class="faq-button" @onclick="ToggleFaq" aria-expanded="@(showFaq ? "true" : "false")" aria-controls="faq-answer">
+                온라인 주문이 가능한가요? <span aria-hidden="true">@(showFaq ? "−" : "+")</span>
+            </button>
+            <div id="faq-answer" hidden="@(!showFaq)" class="faq-answer">홈페이지에서는 주문과 결제를 받지 않습니다. 매장으로 문의해 주세요.</div>
+        </div>
+    </section>
+</section>
+
+@code {
+    private bool showFaq;
+    private void ToggleFaq() => showFaq = !showFaq;
+}

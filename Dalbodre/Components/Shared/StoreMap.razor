@@ -1,0 +1,56 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="store-map-host" @ref="mapHost" role="region" aria-label="달보드레 과자점 위치 지도"></div>
+@if (loadFailed)
+{
+    <p class="store-map-fallback" role="status">지도를 불러오지 못했습니다. 아래 지도 링크를 이용해 주세요.</p>
+}
+
+@code {
+    private ElementReference mapHost;
+    private IJSObjectReference? module;
+    private bool loadFailed;
+    private bool disposed;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        try
+        {
+            var imported = await JS.InvokeAsync<IJSObjectReference>("import", "./js/store-map.js");
+            if (disposed)
+            {
+                await imported.DisposeAsync();
+                return;
+            }
+
+            module = imported;
+            await module.InvokeVoidAsync("initialize", mapHost, StoreInfo.Latitude,
+                StoreInfo.Longitude, StoreInfo.Name, StoreInfo.Address);
+        }
+        catch (JSDisconnectedException) { }
+        catch (OperationCanceledException) { }
+        catch (JSException)
+        {
+            if (!disposed)
+            {
+                loadFailed = true;
+                StateHasChanged();
+            }
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        disposed = true;
+        // 실제 지도 DOM 정리는 store-map.js의 MutationObserver에서 수행합니다.
+        if (module is not null)
+        {
+            try { await module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+            catch (OperationCanceledException) { }
+        }
+    }
+}
